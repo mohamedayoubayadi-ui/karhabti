@@ -84,7 +84,7 @@ kilométrage actuel du véhicule, calcule les prochaines échéances d'entretien
 ## Installation et exécution du frontend
 
 ```bash
-git clone <url-du-depot>
+git clone https://github.com/mohamedayoubayadi-ui/karhabti.git
 cd karhabti
 flutter pub get
 ```
