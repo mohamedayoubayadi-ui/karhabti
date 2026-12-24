@@ -6,6 +6,12 @@ kilométrage actuel du véhicule, calcule les prochaines échéances d'entretien
 (vidange, filtres, freins, distribution…) et envoie un rappel avant chaque
 échéance.
 
+## Téléchargement
+
+**[Télécharger Karhabti v1.0 pour Android](https://github.com/mohamedayoubayadi-ui/karhabti/releases/tag/v1.0)**
+(fichier `app-release.apk`, 52 Mo). Ouvrez l'APK sur le téléphone et autorisez
+l'installation depuis cette source.
+
 ## Fonctionnalités
 
 - **Compte utilisateur** : inscription et connexion par e-mail et mot de passe,
