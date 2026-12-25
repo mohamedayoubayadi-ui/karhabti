@@ -36,6 +36,9 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // R8 casse flutter_local_notifications 17 ("Missing type parameter").
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }

@@ -33,6 +33,9 @@ class DashboardScreen extends StatelessWidget {
             .where((e) => e.statut != Statut.ok && e.statut != Statut.inconnu)
             .take(3)
             .toList();
+        final aucunEntretien = plan != null &&
+            plan.isNotEmpty &&
+            plan.every((e) => e.statut == Statut.inconnu);
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
@@ -78,6 +81,11 @@ class DashboardScreen extends StatelessWidget {
               )
             else if (snap.hasError)
               const Text('Impossible de calculer le plan.')
+            else if (aucunEntretien)
+              const AppCard(
+                child: Text('Aucun entretien saisi. '
+                    'Ouvrez l’onglet Plan pour commencer.'),
+              )
             else if (urgentes.isEmpty)
               const AppCard(
                 accent: AppColors.green,

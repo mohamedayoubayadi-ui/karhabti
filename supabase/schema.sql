@@ -72,6 +72,13 @@ create policy "catalogue lisible" on operations
 create policy "ajustements lisibles" on model_adjustments
   for select to authenticated using (true);
 
+-- Droits d'accès aux tables ; les policies ci-dessus filtrent les lignes.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.vehicles to authenticated;
+grant select, insert, update, delete on public.maintenance_records to authenticated;
+grant select on public.operations to authenticated;
+grant select on public.model_adjustments to authenticated;
+
 -- Données de départ (intervalles courants, à valider avec un mécanicien).
 insert into operations (name, interval_km, interval_months, instructions) values
   ('Vidange moteur + filtre à huile', 10000, 12,

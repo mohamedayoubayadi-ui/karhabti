@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/format.dart';
@@ -74,7 +75,13 @@ class MaintenanceService {
 
   Future<void> replanifier(Vehicle v) async {
     final echeances = await plan(v);
-    await notifications.replanifier(v, echeances, moteur);
+    // Les données sont déjà en base : un rappel qui échoue ne doit pas
+    // faire croire que l'enregistrement a échoué.
+    try {
+      await notifications.replanifier(v, echeances, moteur);
+    } catch (e, pile) {
+      debugPrint('Replanification des rappels impossible : $e\n$pile');
+    }
   }
 
   Future<Vehicle> _enregistrerKm(Vehicle v, int km, DateTime date) {
